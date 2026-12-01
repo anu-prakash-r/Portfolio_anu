@@ -1,167 +1,222 @@
-'use client';
+"use client";
 
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useInView } from 'framer-motion';
-import { Briefcase, Calendar, CheckCircle2, Milestone, Star, Zap } from 'lucide-react';
+import React, { useRef } from "react";
+import { motion, useScroll, useTransform, useInView } from "framer-motion";
+import { Briefcase, Calendar, CheckCircle2, Milestone } from "lucide-react";
 
-const experienceData = [
+interface ExperienceItem {
+  number: number;
+  role: string;
+  company: string;
+  period: string;
+  type: string;
+  description: string;
+  highlights: string[];
+  accent: string;
+}
+
+const experiences: ExperienceItem[] = [
   {
-    phase: "Q1 - Foundation",
-    title: "Core Architecture & API Setup",
-    company: "Chainscript Pvt Ltd",
-    description: "Designed core Axios wrapper client with custom intercepters, unified token refresh sequences, and styled core reusable layouts.",
-    achievements: ["Configured strict TypeScript interfaces", "Integrated REST endpoints", "Constructed generic UI component primitives"],
-    color: "from-blue-600 to-cyan-500",
+    number: 1,
+    role: "React & React Native Developer",
+    company: "Chaniscript Labs Pvt Ltd, Tenkasi",
+    period: "Jun 2024 - Jun 2026",
+    type: "Full-time",
+    description:
+      "Building and maintaining cross-platform mobile and web products with React Native and React, from shared component systems to production releases.",
+    highlights: [
+      "Developed reusable React Native components for iOS and Android",
+      "Integrated REST APIs with authenticated state management",
+      "Improved app performance by reducing unnecessary re-renders",
+    ],
+    accent: "from-blue-500 to-cyan-400",
   },
   {
-    phase: "Q2 - Realtime Feed",
-    title: "Chat System & Community Posts",
-    company: "Chainscript Pvt Ltd",
-    description: "Architected real-time WebSocket communication flows for live room chat modules and community feeds featuring hearts/comments.",
-    achievements: ["Implemented WebSocket socket.io client", "Built cache synchronization state engine", "Crafted touch-gesture animations"],
-    color: "from-purple-600 to-indigo-500",
+    number: 2,
+    role: "React Native Developer",
+    company: "Freelance",
+    period: "Jul 2026 - Sep 2026",
+    type: "Freelance",
+    description:
+      "Delivered mobile apps for clients end to end, collaborating directly on scope, UI implementation, and store-ready builds.",
+    highlights: [
+      "Shipped client apps from requirements to release",
+      "Translated Figma designs into responsive screens",
+      "Handled bug fixes, updates, and native module integration",
+    ],
+    accent: "from-purple-500 to-indigo-400",
   },
   {
-    phase: "Q3 - Gamification",
-    title: "Leaderboard & Scoring Systems",
-    company: "Chainscript Pvt Ltd",
-    description: "Constructed dynamic gamified XP leaderboard screens with local quick-sort sorting, animated counter tickers, and trend lines.",
-    achievements: ["Engineered layout animation triggers", "Reduced render frame drop by 25%", "Configured client-side state caching"],
-    color: "from-pink-600 to-rose-500",
-  },
-  {
-    phase: "Q4 - Optimization",
-    title: "Performance & EAS Bundling",
-    company: "Chainscript Pvt Ltd",
-    date: "May 2025 - Present",
-    description: "Optimized app bundles, resolved memory leaks inside virtualized lists, and built staging deployment configurations via Expo EAS.",
-    achievements: ["Maintained 120 FPS scrolling speeds", "Configured Dev Client config plugins", "Reduced cold boot startup time by 1.2s"],
-    color: "from-amber-600 to-orange-500",
+    number: 3,
+    role: "React Native Developer",
+    company: "Saras Web Solutions, Madurai",
+    period: "Sep 2026 — Present",
+    type: "Full-time",
+    description:
+      "Worked on production mobile applications, focusing on UI behavior, API integration, and smooth user experiences.",
+    highlights: [
+      "Implemented screens and navigation flows in React Native",
+      "Connected apps to backend services and authentication",
+      "Supported QA and release preparation across builds",
+    ],
+    accent: "from-amber-500 to-orange-400",
   },
 ];
 
-interface TimelineCardProps {
-  item: typeof experienceData[0];
-  index: number;
-}
-
-function TimelineCard({ item, index }: TimelineCardProps) {
-  const cardRef = useRef(null);
-  const isCardInView = useInView(cardRef, { once: true, margin: '-10% 0px' });
-  const isEven = index % 2 === 0;
+function TimelineRow({ item }: { item: ExperienceItem }) {
+  const rowRef = useRef(null);
+  const isRowInView = useInView(rowRef, { once: true, margin: "-10% 0px" });
 
   return (
-    <div 
-      ref={cardRef}
-      className={`relative flex flex-col md:flex-row items-center justify-between w-full mb-12 md:mb-16 ${
-        isEven ? 'md:flex-row-reverse' : ''
-      }`}
-    >
-      {/* Spacer for desktop layout (half the grid width) */}
-      <div className="hidden md:block w-[45%]" />
-
-      {/* Timeline Node Center Pin */}
-      <div className="absolute left-6 md:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-black border-2 border-zinc-800 flex items-center justify-center z-20 shadow-[0_0_15px_rgba(0,0,0,0.8)]">
-        <motion.div 
-          initial={{ scale: 0 }}
-          animate={isCardInView ? { scale: 1 } : {}}
-          transition={{ type: "spring", stiffness: 300, delay: 0.1 }}
-          className={`w-3.5 h-3.5 rounded-full bg-gradient-to-br ${item.color} shadow-[0_0_10px_rgba(59,130,246,0.5)]`}
-        />
-      </div>
-
-      {/* Timeline Card */}
+    <div ref={rowRef} className="relative pl-16 md:pl-20 pb-10 last:pb-0">
       <motion.div
-        initial={{ opacity: 0, x: isEven ? 40 : -40, y: 30 }}
-        animate={isCardInView ? { opacity: 1, x: 0, y: 0 } : {}}
-        transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-        className="w-[calc(100%-48px)] ml-12 md:ml-0 md:w-[45%] glass-card rounded-2xl p-5 md:p-6 text-left relative overflow-hidden group"
+        initial={{ scale: 0 }}
+        animate={isRowInView ? { scale: 1 } : {}}
+        transition={{ type: "spring", stiffness: 260, delay: 0.1 }}
+        className={`absolute left-6 -translate-x-1/2 top-6 w-10 h-10 md:w-12 md:h-12 rounded-full bg-black border border-white/15 bg-gradient-to-br ${item.accent} p-[1.5px] z-20 shadow-[0_0_20px_rgba(59,130,246,0.2)]`}
       >
-        {/* Subtle accent border at card side */}
-        <div className={`absolute top-0 bottom-0 left-0 w-1 bg-gradient-to-b ${item.color}`} />
-        
-        {/* Phase Tag */}
-        <div className="flex items-center justify-between mb-3">
-          <span className="text-[10px] font-bold font-mono text-zinc-500 uppercase tracking-wider bg-white/5 border border-white/5 px-2 py-0.5 rounded-full">
-            {item.phase}
+        <div className="w-full h-full rounded-full bg-zinc-950 flex items-center justify-center">
+          <span className="text-sm md:text-base font-bold font-mono text-white tabular-nums">
+            {String(item.number).padStart(2, "0")}
           </span>
         </div>
+      </motion.div>
 
-        {/* Title & Company */}
-        <div className="space-y-1 mb-3">
-          <h3 className="text-base font-bold text-white group-hover:text-blue-400 transition-colors duration-300">
-            {item.title}
-          </h3>
-          <p className="text-xs font-semibold text-zinc-400">{item.company}</p>
+      <motion.article
+        initial={{ opacity: 0, x: -30 }}
+        animate={isRowInView ? { opacity: 1, x: 0 } : {}}
+        transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1], delay: 0.15 }}
+        className="glass-card rounded-2xl p-5 md:p-6 relative overflow-hidden group"
+      >
+        <div
+          className={`absolute top-0 bottom-0 left-0 w-1 bg-gradient-to-b ${item.accent}`}
+        />
+
+        <div className="absolute -right-2 -top-6 text-[7rem] md:text-[9rem] font-extrabold font-mono leading-none text-white/[0.03] group-hover:text-white/[0.055] transition-colors duration-500 pointer-events-none select-none">
+          {String(item.number).padStart(2, "0")}
         </div>
 
-        {/* Desc */}
-        <p className="text-[11px] text-zinc-400 font-light leading-relaxed mb-4">
-          {item.description}
-        </p>
+        <div className="relative z-10 flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span
+                className={`inline-flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-widest bg-gradient-to-r ${item.accent} bg-clip-text text-transparent`}
+              >
+                <Milestone size={13} className="text-zinc-400" />
+                Step {item.number} of {experiences.length}
+              </span>
+              <span className="text-[10px] font-medium uppercase tracking-widest text-zinc-500">
+                {item.type}
+              </span>
+            </div>
 
-        {/* Achievements list */}
-        <div className="space-y-2">
-          {item.achievements.map((ach, idx) => (
-            <div key={idx} className="flex items-start gap-2 text-[10px] text-zinc-300">
-              <CheckCircle2 size={12} className="text-emerald-500 mt-0.5 shrink-0" />
-              <span className="font-light">{ach}</span>
+            <div>
+              <h3 className="text-lg md:text-xl font-bold text-white">
+                {item.role}
+              </h3>
+              <div className="flex items-center gap-2 mt-1 text-sm text-zinc-400">
+                <Briefcase size={14} className="text-blue-400" />
+                <span className="font-medium text-zinc-300">
+                  {item.company}
+                </span>
+              </div>
+            </div>
+
+            <p className="text-xs md:text-sm text-zinc-400 font-light leading-relaxed max-w-2xl">
+              {item.description}
+            </p>
+          </div>
+
+          <div className="flex items-center gap-1.5 text-[11px] font-mono text-zinc-400 whitespace-nowrap bg-white/[0.03] border border-white/5 rounded-full px-3 py-1.5">
+            <Calendar size={12} className="text-purple-400" />
+            {item.period}
+          </div>
+        </div>
+
+        <div className="relative z-10 mt-5 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          {item.highlights.map((highlight, index) => (
+            <div
+              key={index}
+              className="flex items-start gap-2 text-[11px] text-zinc-400 font-light"
+            >
+              <CheckCircle2
+                size={13}
+                className="mt-0.5 shrink-0 text-green-400/80"
+              />
+              <span>{highlight}</span>
             </div>
           ))}
         </div>
-      </motion.div>
+      </motion.article>
     </div>
   );
 }
 
 export default function Experience() {
   const containerRef = useRef(null);
-  
+
   const { scrollYProgress } = useScroll({
     target: containerRef,
-    offset: ["start end", "end end"]
+    offset: ["start end", "end end"],
   });
 
-  // Transform scroll progress to vertical height percent
-  const lineHeight = useTransform(scrollYProgress, [0.05, 0.95], ["0%", "100%"]);
-  const isInView = useInView(containerRef, { once: true, margin: '-10% 0px' });
+  const lineHeight = useTransform(
+    scrollYProgress,
+    [0.05, 0.95],
+    ["0%", "100%"],
+  );
+  const isInView = useInView(containerRef, { once: true, margin: "-10% 0px" });
 
   return (
-    <section 
-      id="experience" 
+    <section
+      id="experience"
       ref={containerRef}
       className="py-24 px-6 md:px-12 relative flex flex-col items-center justify-center overflow-hidden border-t border-white/5 bg-zinc-950/20"
     >
+      <div className="absolute left-1/4 top-1/3 w-[300px] h-[300px] bg-blue-500/5 rounded-full blur-[100px] pointer-events-none" />
+
       <div className="w-full max-w-5xl z-10">
-        
-        {/* Section title */}
         <div className="text-center mb-20 space-y-2">
-          <p className="text-xs font-semibold uppercase tracking-widest text-blue-500">Timeline</p>
-          <h2 className="text-3xl md:text-4xl font-extrabold tracking-tight">Professional Experience</h2>
-          <div className="w-24 h-0.5 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full" />
+          <motion.p
+            initial={{ opacity: 0, y: 15 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5 }}
+            className="text-xs font-semibold uppercase tracking-widest text-blue-500"
+          >
+            Timeline
+          </motion.p>
+          <motion.h2
+            initial={{ opacity: 0, y: 15 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="text-3xl md:text-4xl font-extrabold tracking-tight"
+          >
+            Professional Experience
+          </motion.h2>
+          <motion.div
+            initial={{ scaleX: 0 }}
+            animate={isInView ? { scaleX: 1 } : {}}
+            transition={{ duration: 0.7, delay: 0.2 }}
+            className="w-24 h-0.5 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full"
+          />
         </div>
 
-        {/* Timeline wrapper */}
         <div className="relative w-full">
-          {/* Main track line (grey backdrop) */}
-          <div className="absolute left-6 md:left-1/2 -translate-x-1/2 top-4 bottom-4 w-[2px] bg-zinc-800/40 rounded-full" />
-          
-          {/* Animated scroll-driven path line */}
-          <div className="absolute left-6 md:left-1/2 -translate-x-1/2 top-4 bottom-4 w-[2px] rounded-full overflow-hidden">
-            <motion.div 
-              style={{ height: lineHeight }} 
+          <div className="absolute left-6 -translate-x-1/2 top-6 bottom-10 w-[2px] bg-zinc-800/60 rounded-full" />
+
+          <div className="absolute left-6 -translate-x-1/2 top-6 bottom-10 w-[2px] rounded-full overflow-hidden">
+            <motion.div
+              style={{ height: lineHeight }}
               className="w-full bg-gradient-to-b from-blue-500 via-purple-500 to-amber-500 origin-top"
             />
           </div>
 
-          {/* Timeline Nodes */}
-          <div className="w-full">
-            {experienceData.map((item, index) => (
-              <TimelineCard key={index} item={item} index={index} />
+          <div>
+            {experiences.map((item) => (
+              <TimelineRow key={item.number} item={item} />
             ))}
           </div>
         </div>
-
       </div>
     </section>
   );
